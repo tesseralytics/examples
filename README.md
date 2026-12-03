@@ -34,6 +34,7 @@ export TESSERA_API_KEY="sk_..."
 # uv resolves the environment from pyproject.toml (pip install -e . works too)
 uv run python lag-discount/lag_discount.py --months 2026-10:2026-10
 uv run python oi-composition/oi_composition.py --months 2026-10:2026-10
+uv run python bar-coverage/coverage.py --months 2026-10:2026-10
 ```
 
 Python 3.10+. The only dependencies are `tessera-api`, `polars` and `numpy`.
@@ -43,6 +44,7 @@ Python 3.10+. The only dependencies are `tessera-api`, `polars` and `numpy`.
 | directory | what it measures | post |
 |---|---|---|
 | [`oi-composition/`](oi-composition/) | Whether open interest tells you *who* arrived. The account-level transitions decomposed into eight scale-free fields, split into crypto perpetuals and HIP-3 markets because the two disagree. | [Open interest has no direction. Its composition does.](https://tesseralytics.dev/blog/oi-composition) |
+| [`bar-coverage/`](bar-coverage/) | Whether a one-minute bar is a minute. Coverage of the minute grid per market, one-price bars, and how far a 60-bar lookback drifts from the hour it claims. | [Hyperliquid 1m OHLCV: the minutes with no bar](https://tesseralytics.dev/blog/the-1-minute-bar-that-isnt-there) |
 | [`lag-discount/`](lag-discount/) | How much of a factor's edge survives the delay between a bar closing and you being able to act on it. The full 22-factor panel, gap-guarded returns, cross-sectional rank IC at delays from 0 to 24 hours. | [The two-hour lag discount](https://tesseralytics.dev/blog/the-two-hour-lag-discount) |
 
 ## Notes on reading these scripts
